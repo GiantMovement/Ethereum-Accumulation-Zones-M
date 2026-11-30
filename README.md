@@ -1,74 +1,53 @@
-# Ethereum-Accumulation-Zones-M
-
 # Ethereum Accumulation Zones
 ### Machine Learning & Regression Analysis
 
 **Grupprojekt – Nackademin**
 
-## Projektbeskrivning
+## Om projektet
 
-Syftet med projektet är att undersöka om regressionsbaserade prisband kan identifiera historiska ackumulationszoner för Ethereum (ETH), och om köp inom dessa zoner har varit förknippade med bättre långsiktig avkastning.
+Syftet med projektet är att undersöka om regressionsbaserade prisband kan identifiera historiska ackumulationszoner för Ethereum (ETH) och om köp inom dessa zoner har varit förknippade med bättre långsiktig avkastning.
 
-Projektet omfattar datainsamling, Exploratory Data Analysis (EDA), modellutveckling, backtesting och utvärdering på tidigare osedd data.
+Projektet omfattar:
+- Datainsamling och Exploratory Data Analysis (EDA)
+- Modellutveckling med Quantile Regression
+- Backtesting och modellutvärdering
+- Visualisering i Streamlit
 
-## Projektfiler
+## Projektets filer
 
-**Slutlig analys och Machine Learning-modell**
+- **Huvudnotebook:** `notebooks/ethereum_accumulation_zones_final.ipynb`
+- **Streamlit-app:** `final_streamlit_app/app.py`
+- **Dataset:** `data/processed/crypto_dataset.csv`
+- **Appens beroenden:** `final_streamlit_app/requirements.txt`
 
-[Öppna huvudnotebooken](notebooks/ethereum_accumulation_zones_final.ipynb)
+## Streamlit – Live Demo
 
-**Streamlit-applikation**
+**[Öppna vår Streamlit-app](https://ethereum-accumulation-zones.streamlit.app/)**
 
-[Öppna appens källkod](final_streamlit_app/app.py)
+Appen visualiserar historiska prisdata, regressionsband, marknadsindikatorer och resultat från modellutvärderingen.
 
-[Instruktioner för Streamlit](final_streamlit_app/README.md)
+## Metod och resultat
 
-**Dataset**
-
-[crypto_dataset.csv](data/processed/crypto_dataset.csv)
-
-## Metod
-
-Vi använder Non-Crossing Shared Curvature Quantile Regression för att modellera tre nedre prisband för Ethereum: Q1, Q10 och Q25.
+Vi använder Non-Crossing Shared Curvature Quantile Regression för att skapa tre nedre prisband: Q1, Q10 och Q25.
 
 Området mellan Q1 och Q25 används som en historisk ackumulationszon.
 
-Modellen utvärderas genom historisk backtesting, validering och ett separat out-of-sample-test.
+Historisk backtesting visade intressanta samband mellan köp inom zonen och efterföljande avkastning. Modellen hade däremot svårt att generalisera till ny data under sluttestet 2025–2026.
 
-## Resultat och begränsningar
+Modellen ska därför betraktas som ett experimentellt analysverktyg snarare än en tillförlitlig handelssignal.
 
-Backtestingen visade intressanta historiska samband mellan ackumulationszoner och efterföljande avkastning.
+## Kör projektet lokalt
 
-Modellen hade däremot svårt att generalisera till nya data under sluttestet 2025–2026. Exempelvis uppgick Q25 Coverage till cirka 88 %, jämfört med den förväntade nivån på 25 %.
-
-Resultaten visar att en modell kan beskriva historiska prisrörelser väl utan att nödvändigtvis fungera lika bra på framtida data.
-
-Modellen ska därför betraktas som ett experimentellt analysverktyg, inte som en tillförlitlig handelssignal.
-
-## Kör Streamlit-applikationen
-
-Ladda ner projektet och öppna en terminal i projektets huvudmapp.
-
-Installera appens beroenden:
+Installera Streamlit-appens beroenden från projektets huvudmapp:
 
 `python -m pip install -r final_streamlit_app/requirements.txt`
 
-Starta applikationen:
+Starta appen:
 
 `python -m streamlit run final_streamlit_app/app.py`
 
-Appen använder resultatfiler som finns i `final_streamlit_app/`.
-
-## Kör huvudnotebooken
-
-Öppna `notebooks/ethereum_accumulation_zones_final.ipynb` i Jupyter Notebook eller JupyterLab.
-
-Projektets bearbetade dataset finns i `data/processed/`.
-
-Notebooken innehåller metodbeskrivningar, kod, visualiseringar, modellutvärdering och slutsatser.
+Huvudnotebooken kan öppnas i Jupyter Notebook eller JupyterLab. Den använder projektets bearbetade data och beskriver modellutveckling, backtesting och utvärdering.
 
 ## Datakälla
 
-Coin Metrics Community API.
-
-Historiska dagliga prisuppgifter för Ethereum och Bitcoin, 2015–2026.
+Coin Metrics Community API – historiska dagliga prisuppgifter för Ethereum och Bitcoin (2015–2026).
